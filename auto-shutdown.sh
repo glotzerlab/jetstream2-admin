@@ -9,7 +9,7 @@ num_users=$(who | grep pts | wc -l)
 num_notty_logins=$(pgrep -ai sshd | grep "@notty" | wc -l)
 
 # Ensure that the system remains up after boot.
-if (( $uptime < 1800 )); then
+if (( $uptime < 7200 )); then
     echo $(date): Skipping auto-shutdown, system up for $uptime seconds.
     exit 0
 fi
@@ -26,7 +26,7 @@ if (( $num_notty_logins > 0 )); then
 fi
 
 runner_id=$(hostname | cut -d\- -f4)
-recent_minutes=120
+recent_minutes=480
 
 num_recently_modified=$(find /home/exouser/actions-runner/_diag -name "Worker*" -mmin -${recent_minutes} | wc -l)
 echo $(date): $num_recently_modified files in _diag were modified in the last ${recent_minutes} minutes
